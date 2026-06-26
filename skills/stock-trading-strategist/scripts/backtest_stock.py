@@ -2,6 +2,7 @@ import sys
 import os
 import pandas as pd
 import argparse
+import numpy as np
 
 # 确保能正确导入同一目录下的 analyze_trend 脚本
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -198,12 +199,15 @@ def run_expma_backtest(stock_code, start_date="2026-03-24", end_date=None, verbo
                         matched_bullish_patterns.append(f"{clean_pat}(日前{offset}天)" if offset > 0 else clean_pat)
                         
         # 直尺下降压力线过滤与突破开仓
-        slope, idx_A, val_A, line_val = find_active_trendline(df, idx, pivot_window=10, mode=mode, log_scale=log_scale, max_slope_pct=max_slope_pct)
+        slope, idx_A, val_A, idx_B, val_B, line_val = find_active_trendline(df, idx, pivot_window=10, mode=mode, log_scale=log_scale, max_slope_pct=max_slope_pct)
         is_trendline_blocked = False
         is_trendline_break = False
         
         if slope is not None:
-            y_line_val = val_A + slope * (idx - 1 - idx_A)
+            if log_scale:
+                y_line_val = np.exp(np.log(val_A) + slope * (idx - 1 - idx_A))
+            else:
+                y_line_val = val_A + slope * (idx - 1 - idx_A)
             # 突破定义：今日收盘突破压力线，且昨日在压力线之下
             if close > line_val and y_close <= y_line_val:
                 is_trendline_break = True

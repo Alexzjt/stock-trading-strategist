@@ -849,22 +849,31 @@ def analyze_at_date(symbol_str, target_date=None, context_days=5):
         
         # 1. 下降阻力线 (下降压力线)
         for mode_name in ['high_low', 'close', 'body']:
-            slope, idx_A, val_A, line_val = find_active_trendline(df, target_idx, pivot_window=10, mode=mode_name, log_scale=True)
+            # 先找所有未破位的线（包含新形成的）
+            slope, idx_A, val_A, idx_B, val_B, line_val = find_active_trendline(df, target_idx, pivot_window=10, mode=mode_name, log_scale=True, require_verified=False)
             if slope is not None:
+                # 检查该线是否已经过验证（在B点之后有触点）
+                slope_v, idx_Av, _, idx_Bv, _, _ = find_active_trendline(df, target_idx, pivot_window=10, mode=mode_name, log_scale=True, require_verified=True)
+                is_verified = (slope_v is not None and idx_Av == idx_A and idx_Bv == idx_B)
+                
                 dist_pct = round((line_val - close) / close * 100, 2)
                 trendline_results[mode_name] = {
                     "start_date": df.iloc[idx_A]['日期'],
                     "start_val": float(val_A),
+                    "end_date": df.iloc[idx_B]['日期'],
+                    "end_val": float(val_B),
                     "slope": float(slope),
                     "resistance_val": float(round(line_val, 3)),
-                    "distance_pct": dist_pct
+                    "distance_pct": dist_pct,
+                    "is_verified": is_verified
                 }
                 
                 # Generate natural language warnings for macro patterns
+                status_desc = "(已经过多点验证)" if is_verified else "(新形成/尚无验证)"
                 mode_desc = {
-                    "high_low": "主要下降阻力线 (最高影线连线)",
-                    "close": "短线收盘阻力线 (收盘价连线)",
-                    "body": "短线实体阻力线 (阳线上沿连线)"
+                    "high_low": f"主要下降阻力线 {status_desc}",
+                    "close": f"短线收盘阻力线 {status_desc}",
+                    "body": f"短线实体阻力线 {status_desc}"
                 }[mode_name]
                 
                 if abs(dist_pct) <= 2.0:
@@ -873,21 +882,28 @@ def analyze_at_date(symbol_str, target_date=None, context_days=5):
                     macro_patterns.append(f"股价已向上突破{mode_desc}阻力位 {round(line_val, 2)}元 (突破幅度 {round(-dist_pct, 2)}%)")
                     
         # 2. 上升支撑线 (上涨支撑线)
-        slope_s, idx_As, val_As, line_vals = find_active_support_line(df, target_idx, pivot_window=10, log_scale=True)
+        slope_s, idx_As, val_As, idx_Bs, val_Bs, line_vals = find_active_support_line(df, target_idx, pivot_window=10, log_scale=True, require_verified=False)
         if slope_s is not None:
+            slope_sv, idx_Asv, _, idx_Bsv, _, _ = find_active_support_line(df, target_idx, pivot_window=10, log_scale=True, require_verified=True)
+            is_verified_s = (slope_sv is not None and idx_Asv == idx_As and idx_Bsv == idx_Bs)
+            
             dist_pct_s = round((line_vals - close) / close * 100, 2)
             trendline_results["support"] = {
                 "start_date": df.iloc[idx_As]['日期'],
                 "start_val": float(val_As),
+                "end_date": df.iloc[idx_Bs]['日期'],
+                "end_val": float(val_Bs),
                 "slope": float(slope_s),
                 "support_val": float(round(line_vals, 3)),
-                "distance_pct": dist_pct_s
+                "distance_pct": dist_pct_s,
+                "is_verified": is_verified_s
             }
             
+            status_desc_s = "(已经过多点验证)" if is_verified_s else "(新形成/尚无验证)"
             if abs(dist_pct_s) <= 2.0:
-                macro_patterns.append(f"股价正逼近主要上升支撑线支撑位 {round(line_vals, 2)}元附近 (相距 {dist_pct_s}%)")
+                macro_patterns.append(f"股价正逼近主要上升支撑线支撑位 {status_desc_s} {round(line_vals, 2)}元附近 (相距 {dist_pct_s}%)")
             elif dist_pct_s > 0: # 跌破支撑 (支撑值大于收盘价)
-                macro_patterns.append(f"股价已跌破主要上升支撑线支撑位 {round(line_vals, 2)}元 (跌破幅度 {round(dist_pct_s, 2)}%)")
+                macro_patterns.append(f"股价已跌破主要上升支撑线支撑位 {status_desc_s} {round(line_vals, 2)}元 (跌破幅度 {round(dist_pct_s, 2)}%)")
                 
     except Exception as e:
         trendline_results = {"error": str(e)}

@@ -19,30 +19,32 @@
 
 ```text
 .
-├── SKILL.md             # 技能主指令文件，定义了导师的审查 Checklist 和执行流程
-├── references/          # 核心知识库 (Agent 在评估计划前必须读取)
-│   ├── chip_distribution_analysis.md      # 筹码分布与主力行为识别
-│   ├── classic_trend_analysis.md           # 股市趋势技术分析 (经典形态、3%突破过滤器、测算目标)
-│   ├── japanese_candlestick_techniques.md  # K 线反转形态与趋势法则
-│   ├── livermore_wisdom.md                 # 杰西·利弗莫尔大局观与纪律（基于原著16大智慧扩充）
-│   ├── practical_a_share_trading.md        # A股实战原则 (均线、量价、T+1风控、白酒券商掩护出货)
-│   ├── ruler_rule_trend_channel.md         # 直尺法则与趋势通道
-│   ├── stock_trading_practice_tw.md        # 股票操作学 (量价关系、缺口理论、颈线)
-│   ├── turtle_complete_rules.md            # 海龟系统执行全规则 (20/55突破、快变市场、建仓出场)
-│   ├── turtle_position_sizing.md          # 海龟仓位管理与风控 (ATR N值计算、波动性标准化)
-│   ├── wisdom_of_trading_rules.md          # 基础生存法则 (止损、资金管理)
-│   ├── yang_millionaire_tactics.md         # 逃顶抄底策略与牛熊周期轮回
-│   ├── bargain_hunting.md                  # [NEW] 捡漏框架：财报会计噪音 vs 真暴雷判别
-│   ├── signal_classification.md            # [NEW] 批量决策与个股信号分类框架 (❌/💰/🟡)
-│   └── wisdom/                             # 核心炒股智慧四合一模块
-│       ├── 01_core_principles.md           # 基础生存与纪律法则
-│       ├── 02_technical_rules.md           # 技术系统设计与量价配合
-│       ├── 03_psychology.md                # 交易心理障碍与心理训练（含斯蒂恩博格进阶工具）
-│       └── 04_masters_and_bubbles.md       # 大师智慧精髓与泡沫应对
-├── scripts/             # 自动化工具脚本
-│   ├── analyze_trend.py # Python 量化雷达脚本 (获取 K 线、MA5/10/50/200 均线、形态判定、计算 15 日累计警示形态并自适应 MA5 止盈)
-│   ├── analyze_fundamentals.py # 基础财务排雷脚本 (扫描高商誉、大存大贷、坏账、新增国资国家队持股等雷区)
-│   └── backtest_stock.py # [NEW] 均线与强弱自适应策略回测脚本 (自动还原历史交易记录、计算胜率与累计收益)
+├── skills/
+│   └── stock-trading-strategist/
+│       ├── SKILL.md             # 技能主指令文件，定义了导师的审查 Checklist 和执行流程
+│       ├── references/          # 核心知识库 (Agent 在评估计划前必须读取)
+│       │   ├── chip_distribution_analysis.md      # 筹码分布与主力行为识别
+│       │   ├── classic_trend_analysis.md           # 股市趋势技术分析 (经典形态、3%突破过滤器、测算目标)
+│       │   ├── japanese_candlestick_techniques.md  # K 线反转形态与趋势法则
+│       │   ├── livermore_wisdom.md                 # 杰西·利弗莫尔大局观与纪律（基于原著16大智慧扩充）
+│       │   ├── practical_a_share_trading.md        # A股实战原则 (均线、量价、T+1风控、白酒券商掩护出货)
+│       │   ├── ruler_rule_trend_channel.md         # 直尺法则与趋势通道
+│       │   ├── stock_trading_practice_tw.md        # 股票操作学 (量价关系、缺口理论、颈线)
+│       │   ├── turtle_complete_rules.md            # 海龟系统执行全规则 (20/55突破、快变市场、建仓出场)
+│       │   ├── turtle_position_sizing.md          # 海龟仓量管理与风控 (ATR N值计算、波动性标准化)
+│       │   ├── wisdom_of_trading_rules.md          # 基础生存法则 (止损、资金管理)
+│       │   ├── yang_millionaire_tactics.md         # 逃顶抄底策略与牛熊周期轮回
+│       │   ├── bargain_hunting.md                  # [NEW] 捡漏框架：财报会计噪音 vs 真暴雷判别
+│       │   ├── signal_classification.md            # [NEW] 批量决策与个股信号分类框架 (❌/💰/🟡)
+│       │   └── wisdom/                             # 核心炒股智慧四合一模块
+│       │       ├── 01_core_principles.md           # 基础生存与纪律法则
+│       │       ├── 02_technical_rules.md           # 技术系统设计与量价配合
+│       │       ├── 03_psychology.md                # 交易心理障碍与心理训练（含斯蒂恩博格进阶工具）
+│       │       └── 04_masters_and_bubbles.md       # 大师智慧精髓与泡沫应对
+│       └── scripts/             # 自动化工具脚本
+│           ├── analyze_trend.py # Python 量化雷达脚本 (获取 K 线、MA5/10/50/200 均线、形态判定、计算 15 日累计警示形态并自适应 MA5 止盈)
+│           ├── analyze_fundamentals.py # 基础财务排雷脚本 (扫描高商誉、大存大贷、坏账、新增国资国家队持股等雷区)
+│           └── backtest_stock.py # [NEW] 均线与强弱自适应策略回测脚本 (自动还原历史交易记录、计算胜率与累计收益)
 └── README.md            # 项目说明文档
 ```
 
@@ -55,7 +57,7 @@
 npx skills add Alexzjt/stock-trading-strategist
 ```
 
-该命令会自动拉取本 GitHub 仓库中的 `SKILL.md` 描述文件和 `references/`、`scripts/` 目录到您 AI Agent 的技能配置目录中，使其能够立即识别和执行相关的逻辑。
+该命令会自动拉取本 GitHub 仓库中的 `skills/stock-trading-strategist/` 目录（包含 `SKILL.md` 描述文件和 `references/`、`scripts/` 子目录）到您 AI Agent 的技能配置目录中，使其能够立即识别和执行相关的逻辑。
 
 ### 2. 本地依赖安装
 为了支持指标数据获取与图表分析，请确保您的 Python 环境安装了以下依赖：
@@ -69,25 +71,23 @@ pip3 install akshare pandas
 
 AI 导师会自动载入本 Skill 对应的知识库进行逻辑对标，运行量化脚本获取当前真实的均线位置与形态，并给出 **💰 批准**, **🟡 警告**, 或 **❌ 否决** 的建议。
 
-如果需要进行批量复盘，可以触发**批量扫盘模式**，Agent 会自动加载 `references/signal_classification.md` 结合脚本数据，输出按 **❌ 卖出 -> 💰 入场 -> 🟡 持有** 排序的明确决策。
-
 ### 4. 命令行工具运行
 
 #### 趋势诊断与形态扫盘：
 ```bash
-python3 scripts/analyze_trend.py <股票代码> [--date YYYY-MM-DD] [--context 5]
+python3 skills/stock-trading-strategist/scripts/analyze_trend.py <股票代码> [--date YYYY-MM-DD] [--context 5]
 ```
 *   输入代码（如 `300308`、`600519`），实时输出该个股的均线趋势、K线预警形态、5日均量比等详细数据，并判定今日信号状态。
 
 #### 财务基础面审计排雷：
 ```bash
-python3 scripts/analyze_fundamentals.py <股票代码>
+python3 skills/stock-trading-strategist/scripts/analyze_fundamentals.py <股票代码>
 ```
 *   自动扫描大存大贷、坏账、商誉减值雷区，并统计“国家队”（社保基金、险资、汇金等）的持仓变化。
 
 #### 策略回测评估：
 ```bash
-python3 scripts/backtest_stock.py <股票代码1> [股票代码2 ...]
+python3 skills/stock-trading-strategist/scripts/backtest_stock.py <股票代码1> [股票代码2 ...]
 ```
 *   对均线顺势策略在指定历史区间（2026年3月24日至今）的实际表现进行回测，直观展示每一次买入（满仓/半仓）、止损、高乖离分批止盈的记录，并统计交易次数、胜率和累计盈亏。
 
